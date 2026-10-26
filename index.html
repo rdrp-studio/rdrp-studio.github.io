@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="RDRP Studio: apps náuticas para Android. ASTROFIX (navegación astronómica), RIPAPP (reglamento de abordajes) y MAYDAPP (llamadas de socorro por VHF).">
+<meta property="og:title" content="RDRP Studio · Apps náuticas para Android">
+<meta property="og:description" content="ASTROFIX, RIPAPP y MAYDAPP: herramientas para navegar mejor.">
+<meta property="og:image" content="https://rdrp-studio.github.io/img/og.jpg">
+<meta property="og:url" content="https://rdrp-studio.github.io/">
+<link rel="canonical" href="https://rdrp-studio.github.io/">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" sizes="32x32" href="img/simbolo-32.png">
+<link rel="apple-touch-icon" href="img/simbolo-180.png">
+<title>RDRP Studio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>
+<style>
+  /* Layout: cuaderno de bitácora al anochecer. Fondo del azul de la hora azul de la portada; el latón del sextante es el acento del estudio, y cada app conserva su propio color (oro, cian, rojo). */
+  :root{
+    --night:#081324;
+    --deep:#0C1B30;
+    --panel:#11233C;
+    --line:rgba(170,200,235,0.13);
+    --text:#EEF3FA;
+    --mute:#A3B4CA;
+    --dim:#7186A1;
+    --brass:#E3C27A;
+    --ax:#D9A73F;
+    --rp:#00D4FF;
+    --md:#E2443B;
+    --f-display:'Barlow Condensed','Arial Narrow',Arial,sans-serif;
+    --f-body:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --f-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+    color-scheme:dark;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:76px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--night);color:var(--text);font-family:var(--f-body);font-size:17px;line-height:1.6;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--night)}
+  h1,h2,h3{font-family:var(--f-display);font-weight:700;line-height:1.05;margin:0;text-wrap:balance;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+  h2{font-size:clamp(34px,4.6vw,52px)}
+  p{margin:0}
+  a{color:var(--brass)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:6px}
+  img{max-width:100%;height:auto;display:block}
+  .wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .band{padding-block:96px}
+  .band.alt{background:var(--deep);border-block:1px solid var(--line)}
+  .eyebrow{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin-bottom:14px}
+  .head{max-width:720px;margin-bottom:48px}
+
+  /* NAV */
+  .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(8,19,36,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:8px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--text)}
+  .brand img{height:52px;width:auto}
+  .brand span{font-family:var(--f-display);font-weight:800;font-size:25px;letter-spacing:.08em;text-transform:uppercase}
+  .brand b{color:var(--brass);font-weight:800}
+  .links{display:flex;align-items:center;gap:22px}
+  .links>a{color:var(--mute);text-decoration:none;font-size:15px;font-weight:600}
+  .links>a:hover{color:var(--text)}
+  .lang{position:relative}
+  .lang-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);font-weight:600;font-size:14px;border:1px solid var(--line)}
+  .lang-btn:hover{color:var(--text)}
+  .flag{display:inline-flex;border-radius:3px;overflow:hidden;line-height:0}
+  .lang-menu{position:absolute;top:calc(100% + 8px);right:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;min-width:180px;box-shadow:0 20px 40px rgba(0,0,0,.5);z-index:35}
+  .lang-menu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:11px;width:100%;box-sizing:border-box;padding:9px 11px;border-radius:8px;font-size:14.5px;color:var(--text)}
+  .lang-menu button:hover,.lang-menu button[aria-current="true"]{background:rgba(227,194,122,.12)}
+
+  /* HERO */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:var(--night)}
+  .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,19,36,.92) 0%,rgba(8,19,36,.72) 34%,rgba(8,19,36,0) 62%),linear-gradient(0deg,rgba(8,19,36,.85) 0%,rgba(8,19,36,0) 28%)}
+  .hero .wrap{position:relative;z-index:1;min-height:min(78vh,720px);display:flex;align-items:center;padding-block:80px}
+  .hero-text{max-width:660px;display:flex;flex-direction:column;gap:22px;min-width:0}
+  .hero h1{font-size:clamp(44px,6vw,84px);font-weight:800;letter-spacing:.005em;hyphens:manual;-webkit-hyphens:manual}
+  .hero-text>p{font-size:19px;color:#C9D6E6;max-width:48ch}
+  .btn{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:12px;background:var(--brass);color:#1B1406;text-decoration:none;font-weight:700;font-size:16px}
+  .btn:hover{background:#F0D597}
+
+  /* APPS */
+  .apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .app{--c:var(--brass);background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+  .app.ax{--c:var(--ax)} .app.rp{--c:var(--rp)} .app.md{--c:var(--md)}
+  .shot{position:relative;background:radial-gradient(ellipse 80% 70% at 50% 100%,color-mix(in srgb,var(--c) 26%,transparent),transparent 70%),var(--deep);padding:30px 0 0;height:300px;overflow:hidden;display:flex;justify-content:center}
+  .shot img{width:58%;height:auto;align-self:flex-start;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
+  .body{padding:24px 24px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .id{display:flex;align-items:center;gap:14px}
+  .id img{width:56px;height:56px;border-radius:14px;flex:none}
+  .id h3{font-size:30px;font-weight:800;letter-spacing:.02em}
+  .kind{font-family:var(--f-mono);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+  .app p{color:var(--mute);font-size:16px}
+  .tags{font-size:14px;color:var(--dim)}
+  .status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--text)}
+  .status::before{content:"";width:8px;height:8px;border-radius:50%;background:#22E08A;box-shadow:0 0 8px #22E08A}
+  .status.soon::before{background:var(--ax);box-shadow:0 0 8px var(--ax)}
+  .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+  .acts .w{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none}
+  .acts .w{background:var(--c);color:#06101E}
+  .acts .w:hover{filter:brightness(1.1)}
+  .acts .gp{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 11px;border-radius:10px;background:#000;border:1px solid rgba(255,255,255,.3);color:#fff;text-decoration:none}
+  .acts .gp:hover{border-color:#fff}
+  .acts .gp svg{width:22px;height:24px;flex:none}
+  .acts .gp span{display:flex;flex-direction:column;line-height:1.1}
+  .acts .gp small{font-size:10px;letter-spacing:.04em;text-transform:uppercase;opacity:.85;font-weight:500}
+  .acts .gp b{font-size:17px;font-weight:600}
+
+  /* PRINCIPIOS */
+  .prins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+  .prin{display:flex;flex-direction:column;gap:10px;min-width:0;padding-top:18px;border-top:1px solid var(--line)}
+  .prin .n{font-family:var(--f-mono);font-size:13px;color:var(--brass)}
+  .prin h3{font-size:24px}
+  .prin p{color:var(--mute);font-size:16px}
+
+  /* CONTACTO */
+  .contact{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(227,194,122,.10),rgba(0,212,255,.05)),var(--panel);border:1px solid var(--line);border-radius:24px;padding:46px}
+  .contact .txt{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:12px}
+  .contact p{color:var(--mute)}
+  .mail{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .mail span{font-family:var(--f-mono);font-size:17px;color:var(--text);user-select:all;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:var(--deep)}
+  .mail button{all:unset;cursor:pointer;padding:12px 16px;border-radius:10px;background:var(--brass);color:#1B1406;font-weight:700;font-size:15px}
+
+  footer{border-top:1px solid var(--line)}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:30px;font-size:14px;color:var(--dim)}
+  footer .l{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  footer img{height:40px;width:auto}
+  footer a{color:var(--mute)}
+
+  @media (max-width:1000px){
+    .apps{grid-template-columns:1fr;max-width:560px;margin:0 auto}
+    .prins{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:760px){
+    .links>a{display:none}
+    .band{padding-block:66px}
+    .hero{display:flex;flex-direction:column}
+    .hero-img{position:relative;height:auto;aspect-ratio:16/10;object-position:78% 50%}
+    .hero::after{background:linear-gradient(0deg,var(--night) 0%,rgba(8,19,36,0) 22%);height:auto;bottom:auto;aspect-ratio:16/10}
+    .hero .wrap{min-height:0;padding-block:8px 52px;width:100%}
+    .contact{padding:30px 22px}
+  }
+  @media (max-width:480px){
+    .prins{grid-template-columns:1fr}
+    .brand img{height:46px}
+    .lang-btn .lname{display:none}
+  }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="img/logo-blanco.png" alt="RDRP Studio" width="194" height="88"></a>
+    <nav class="links" aria-label="RDRP Studio">
+      <a href="#apps" data-i18n="nav_apps">Apps</a>
+      <a href="#principios" data-i18n="nav_principios">Cómo trabajamos</a>
+      <a href="#contacto" data-i18n="nav_contacto">Contacto</a>
+      <div class="lang">
+        <button class="lang-btn" id="lang-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="flag" id="lang-flag"></span><span class="lname" id="lang-name">Español</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="lang-menu" id="lang-menu" hidden></div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <img class="hero-img" src="img/portada.webp" alt="Cubierta de un velero al anochecer con un sextante, una carta náutica, una radio VHF y un aro salvavidas; al fondo, un buque con sus luces de navegación y una boya cardinal" data-i18n-alt="hero_alt" width="1920" height="1081">
+    <div class="wrap">
+      <div class="hero-text">
+        <div class="eyebrow" data-i18n="hero_eyebrow">Apps náuticas para Android</div>
+        <h1 data-i18n="hero_h1">Herramientas para navegar mejor.</h1>
+        <p data-i18n="hero_p">Diseñamos apps para quien sale al mar: navegación astronómica, el reglamento de abordajes y la llamada de socorro por radio. Claras, rigurosas y pensadas para usarse a bordo.</p>
+        <a class="btn" href="#apps"><span data-i18n="hero_cta">Ver las apps</span> ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="apps">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow" data-i18n="apps_eyebrow">Nuestras apps</div>
+        <h2 data-i18n="apps_h2">Tres apps, un mismo oficio.</h2>
+      </div>
+      <div class="apps">
+
+        <article class="app ax">
+          <div class="shot"><img data-img="astrofix" src="img/astrofix/es.webp" alt="ASTROFIX" width="480" height="955" loading="lazy"></div>
+          <div class="body">
+            <div class="id"><img src="img/astrofix.png" alt="" width="56" height="56"><div><div class="kind" data-i18n="ax_kind">Navegación astronómica</div><h3>ASTROFIX</h3></div></div>
+            <p data-i18n="ax_p">Reduce tus observaciones con sextante a una posición: Sol, Luna, planetas y 58 estrellas, con el barco parado o en movimiento. Almanaque náutico propio, sin conexión.</p>
+            <div class="tags" data-i18n="ax_tags">6 idiomas · Sin conexión</div>
+            <div class="status soon" data-i18n="ax_status">Próximamente en Google Play</div>
+            <div class="acts"><a class="w" href="https://astrofixapp.github.io/astrofix-web/" target="_blank" rel="noopener"><span data-i18n="web">Ver la web</span> →</a><a class="gp" href="https://play.google.com/store/apps/details?id=com.rdrp.astrofix" target="_blank" rel="noopener"><svg viewBox="0 0 28 30" aria-hidden="true"><path d="M1.2 1.1 15.4 15 1.2 28.9c-.4-.3-.7-.9-.7-1.6V2.7c0-.7.3-1.3.7-1.6z" fill="#00D7FE"/><path d="M20.1 19.7 15.4 15l4.7-4.7 5.6 3.2c1.6.9 1.6 2.4 0 3.3z" fill="#FFCE00"/><path d="M20.1 19.7 15.4 15 1.2 28.9c.5.5 1.4.6 2.3.1z" fill="#FF3A44"/><path d="M20.1 10.3 3.5 1C2.6.5 1.7.6 1.2 1.1L15.4 15z" fill="#00F076"/></svg><span><small data-i18n="play_small">Disponible en</small><b>Google Play</b></span></a></div>
+          </div>
+        </article>
+
+        <article class="app rp">
+          <div class="shot"><img data-img="ripapp" src="img/ripapp/es.webp" alt="RIPAPP" width="480" height="1006" loading="lazy"></div>
+          <div class="body">
+            <div class="id"><img src="img/ripapp.png" alt="" width="56" height="56"><div><div class="kind" data-i18n="rp_kind">Reglamento de abordajes</div><h3>RIPAPP</h3></div></div>
+            <p data-i18n="rp_p">El RIPA completo y su teoría ilustrada: luces y marcas, señales acústicas, balizamiento IALA, banderas del Código Internacional de Señales y cartas náuticas.</p>
+            <div class="tags" data-i18n="rp_tags">6 idiomas · Sin conexión</div>
+            <div class="status" data-i18n="rp_status">Disponible en Google Play</div>
+            <div class="acts"><a class="w" href="https://rdrp-studio.github.io/ripapp-web/" target="_blank" rel="noopener"><span data-i18n="web">Ver la web</span> →</a><a class="gp" href="https://play.google.com/store/apps/details?id=com.rdrp.ripa" target="_blank" rel="noopener"><svg viewBox="0 0 28 30" aria-hidden="true"><path d="M1.2 1.1 15.4 15 1.2 28.9c-.4-.3-.7-.9-.7-1.6V2.7c0-.7.3-1.3.7-1.6z" fill="#00D7FE"/><path d="M20.1 19.7 15.4 15l4.7-4.7 5.6 3.2c1.6.9 1.6 2.4 0 3.3z" fill="#FFCE00"/><path d="M20.1 19.7 15.4 15 1.2 28.9c.5.5 1.4.6 2.3.1z" fill="#FF3A44"/><path d="M20.1 10.3 3.5 1C2.6.5 1.7.6 1.2 1.1L15.4 15z" fill="#00F076"/></svg><span><small data-i18n="play_small">Disponible en</small><b>Google Play</b></span></a></div>
+          </div>
+        </article>
+
+        <article class="app md">
+          <div class="shot"><img src="img/maydapp.webp" alt="MAYDAPP" width="480" height="1006" loading="lazy"></div>
+          <div class="body">
+            <div class="id"><img src="img/maydapp.png" alt="" width="56" height="56"><div><div class="kind" data-i18n="md_kind">Llamadas de socorro por VHF</div><h3>MAYDAPP</h3></div></div>
+            <p data-i18n="md_p">Prepara el guion de tu MAYDAY, PAN-PAN o SÉCURITÉ con tu posición GPS y los datos del barco. Mapa de la costa sin conexión, fichas de emergencia, partes de AEMET y radioavisos.</p>
+            <div class="tags" data-i18n="md_tags">Costa española · En español</div>
+            <div class="status" data-i18n="md_status">Disponible en Google Play (España)</div>
+            <div class="acts"><a class="w" href="https://rdrp-studio.github.io/maydapp-web/" target="_blank" rel="noopener"><span data-i18n="web">Ver la web</span> →</a><a class="gp" href="https://play.google.com/store/apps/details?id=com.rdrp.maydapp" target="_blank" rel="noopener"><svg viewBox="0 0 28 30" aria-hidden="true"><path d="M1.2 1.1 15.4 15 1.2 28.9c-.4-.3-.7-.9-.7-1.6V2.7c0-.7.3-1.3.7-1.6z" fill="#00D7FE"/><path d="M20.1 19.7 15.4 15l4.7-4.7 5.6 3.2c1.6.9 1.6 2.4 0 3.3z" fill="#FFCE00"/><path d="M20.1 19.7 15.4 15 1.2 28.9c.5.5 1.4.6 2.3.1z" fill="#FF3A44"/><path d="M20.1 10.3 3.5 1C2.6.5 1.7.6 1.2 1.1L15.4 15z" fill="#00F076"/></svg><span><small data-i18n="play_small">Disponible en</small><b>Google Play</b></span></a></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="principios">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow" data-i18n="pr_eyebrow">Cómo trabajamos</div>
+        <h2 data-i18n="pr_h2">Lo que tienen en común.</h2>
+      </div>
+      <div class="prins">
+        <div class="prin"><span class="n">01</span><h3 data-i18n="p1">Funcionan sin cobertura</h3><p data-i18n="p1d">Lo esencial de cada app va dentro del teléfono, porque en el mar no siempre hay datos.</p></div>
+        <div class="prin"><span class="n">02</span><h3 data-i18n="p2">Pago único</h3><p data-i18n="p2d">Sin suscripciones, sin anuncios y sin compras dentro de la app.</p></div>
+        <div class="prin"><span class="n">03</span><h3 data-i18n="p3">Tus datos, en tu teléfono</h3><p data-i18n="p3d">Sin registro ni seguimiento. Lo que guardas en la app no sale del móvil.</p></div>
+        <div class="prin"><span class="n">04</span><h3 data-i18n="p4">Rigor náutico</h3><p data-i18n="p4d">Contenidos basados en los reglamentos y publicaciones oficiales, revisados con ojo de navegante.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="contacto">
+    <div class="wrap">
+      <div class="contact">
+        <div class="txt">
+          <div class="eyebrow" data-i18n="ct_eyebrow">Contacto</div>
+          <h2 data-i18n="ct_h2">¿Una duda, una sugerencia o un error?</h2>
+          <p data-i18n="ct_p">Escríbenos: leemos todos los mensajes, y cada sugerencia nos ayuda a mejorar las apps.</p>
+        </div>
+        <div class="mail"><span id="mail">delrosalr@gmail.com</span><button type="button" id="copy" data-i18n="copy">Copiar</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="l"><img src="img/logo-blanco.png" alt="RDRP Studio" width="194" height="88"><span>© 2026 RDRP Studio</span></div>
+    <div class="l"><span data-i18n="foot">Apps náuticas para Android</span></div>
+  </div>
+</footer>
+
+<script src="i18n.js"></script>
+<script>
+(function(){
+  var T = window.STUDIO_I18N, LANGS = ["es","en","de","fr","it","pt"];
+  var FLAGS = {
+    es:'<svg width="20" height="14" viewBox="0 0 30 20"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/></svg>',
+    en:'<svg width="20" height="14" viewBox="0 0 30 20"><rect width="30" height="20" fill="#00247d"/><path d="M0,0 L30,20 M30,0 L0,20" stroke="#fff" stroke-width="4"/><path d="M0,0 L30,20 M30,0 L0,20" stroke="#cf142b" stroke-width="2"/><path d="M15,0 V20 M0,10 H30" stroke="#fff" stroke-width="6"/><path d="M15,0 V20 M0,10 H30" stroke="#cf142b" stroke-width="3"/></svg>',
+    de:'<svg width="20" height="14" viewBox="0 0 30 20"><rect width="30" height="6.67" fill="#000"/><rect y="6.67" width="30" height="6.67" fill="#DD0000"/><rect y="13.33" width="30" height="6.67" fill="#FFCE00"/></svg>',
+    fr:'<svg width="20" height="14" viewBox="0 0 30 20"><rect width="10" height="20" fill="#0055A4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#EF4135"/></svg>',
+    it:'<svg width="20" height="14" viewBox="0 0 30 20"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#CE2B37"/></svg>',
+    pt:'<svg width="20" height="14" viewBox="0 0 30 20"><rect width="30" height="20" fill="#DA291C"/><rect width="12" height="20" fill="#046A38"/><circle cx="12" cy="10" r="4" fill="#FFCC00" stroke="#046A38" stroke-width="0.6"/></svg>'
+  };
+  var menu = document.getElementById("lang-menu"), btn = document.getElementById("lang-btn"), cur = "es";
+  LANGS.forEach(function(l){
+    var b = document.createElement("button"); b.type = "button"; b.dataset.code = l;
+    b.innerHTML = '<span class="flag">' + FLAGS[l] + '</span><span>' + T[l]._name + '</span>';
+    b.addEventListener("click", function(){ setLang(l, true); closeMenu(); });
+    menu.appendChild(b);
+  });
+  function closeMenu(){ menu.hidden = true; btn.setAttribute("aria-expanded","false"); }
+  btn.addEventListener("click", function(e){ e.stopPropagation(); menu.hidden = !menu.hidden; btn.setAttribute("aria-expanded", String(!menu.hidden)); });
+  document.addEventListener("click", function(e){ if (!menu.hidden && !menu.contains(e.target)) closeMenu(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeMenu(); });
+
+  function setLang(l, remember){
+    if (!T[l]) l = "es"; cur = l; var t = T[l];
+    document.documentElement.lang = l; document.title = t._title;
+    document.querySelectorAll("[data-i18n]").forEach(function(el){ var k = el.getAttribute("data-i18n"); if (t[k] != null) el.textContent = t[k]; });
+    document.querySelectorAll("[data-i18n-alt]").forEach(function(el){ var k = el.getAttribute("data-i18n-alt"); if (t[k] != null) el.alt = t[k]; });
+    document.querySelectorAll("img[data-img]").forEach(function(el){ el.src = "img/" + el.getAttribute("data-img") + "/" + l + ".webp"; });
+    document.getElementById("lang-flag").innerHTML = FLAGS[l];
+    document.getElementById("lang-name").textContent = t._name;
+    menu.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-current", String(b.dataset.code === l)); });
+    if (remember) { try { localStorage.setItem("rdrp-lang", l); } catch(e){} }
+  }
+  var start = null;
+  try { start = localStorage.getItem("rdrp-lang"); } catch(e){}
+  if (!start) { var n = (navigator.languages && navigator.languages[0]) || navigator.language || "es"; start = n.slice(0,2).toLowerCase(); }
+  setLang(LANGS.indexOf(start) >= 0 ? start : "es", false);
+
+  // Copiar el correo
+  var copy = document.getElementById("copy"), mail = document.getElementById("mail");
+  copy.addEventListener("click", function(){
+    var done = function(){ copy.textContent = T[cur].copied; setTimeout(function(){ copy.textContent = T[cur].copy; }, 1800); };
+    var sel = function(){ var r = document.createRange(); r.selectNodeContents(mail); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(mail.textContent).then(done, sel); else sel();
+  });
+})();
+</script>
+</body>
+</html>
