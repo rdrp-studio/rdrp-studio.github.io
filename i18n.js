@@ -6,10 +6,10 @@ es: {
   nav_apps: "Apps", nav_principios: "Cómo trabajamos", nav_contacto: "Contacto",
   hero_eyebrow: "Apps náuticas para Android",
   hero_h1: "Herramientas para navegar mejor.",
-  hero_p: "Diseñamos apps para quien sale al mar: navegación astronómica, el reglamento de abordajes y la llamada de socorro por radio. Claras, rigurosas y pensadas para usarse a bordo.",
+  hero_p: "Diseñamos apps para quien sale al mar: navegación astronómica, el reglamento de abordajes, la llamada de socorro por radio y el barógrafo. Claras, rigurosas y pensadas para usarse a bordo.",
   hero_cta: "Ver las apps",
   hero_alt: "Cubierta de un velero al anochecer con un sextante, una carta náutica, una radio VHF y un aro salvavidas; al fondo, un buque con sus luces de navegación y una boya cardinal",
-  apps_eyebrow: "Nuestras apps", apps_h2: "Tres apps, un mismo oficio.",
+  apps_eyebrow: "Nuestras apps", apps_h2: "Cuatro apps, un mismo oficio.",
   web: "Ver la web", play: "Google Play",
   ax_kind: "Navegación astronómica",
   ax_p: "Reduce tus observaciones con sextante a una posición: Sol, Luna, planetas y 58 estrellas, con el barco parado o en movimiento. Almanaque náutico propio, sin conexión.",
@@ -31,7 +31,11 @@ es: {
   ct_eyebrow: "Contacto", ct_h2: "¿Una duda, una sugerencia o un error?",
   ct_p: "Escríbenos: leemos todos los mensajes, y cada sugerencia nos ayuda a mejorar las apps.",
   copy: "Copiar", copied: "Copiado",
-  foot: "Apps náuticas para Android"
+  foot: "Apps náuticas para Android",
+  bf_kind: "Barógrafo marino",
+  bf_p: "Registra la presión día y noche y la dibuja en un tambor clásico. Tendencia en 3 horas, alarmas de temporal, dónde está la baja y un sensor externo que puedes construir tú mismo.",
+  bf_tags: "6 idiomas · Sin conexión",
+  bf_status: "Próximamente en Google Play"
 },
 en: {
   play_small: "Get it on",
@@ -39,10 +43,10 @@ en: {
   nav_apps: "Apps", nav_principios: "How we work", nav_contacto: "Contact",
   hero_eyebrow: "Nautical apps for Android",
   hero_h1: "Tools for better seamanship.",
-  hero_p: "We design apps for people who go to sea: celestial navigation, the collision regulations and the radio distress call. Clear, rigorous and made to be used on board.",
+  hero_p: "We design apps for people who go to sea: celestial navigation, the collision regulations, the radio distress call and the barograph. Clear, rigorous and made to be used on board.",
   hero_cta: "See the apps",
   hero_alt: "Cockpit of a sailing yacht at dusk with a sextant, a nautical chart, a VHF radio and a lifebuoy; in the distance, a ship showing its navigation lights and a cardinal buoy",
-  apps_eyebrow: "Our apps", apps_h2: "Three apps, one craft.",
+  apps_eyebrow: "Our apps", apps_h2: "Four apps, one craft.",
   web: "Visit website", play: "Google Play",
   ax_kind: "Celestial navigation",
   ax_p: "Reduces your sextant sights to a position: Sun, Moon, planets and 58 stars, with the vessel stopped or underway. Its own nautical almanac, offline.",
@@ -64,7 +68,11 @@ en: {
   ct_eyebrow: "Contact", ct_h2: "A question, a suggestion or a mistake?",
   ct_p: "Write to us: we read every message, and every suggestion helps us improve the apps.",
   copy: "Copy", copied: "Copied",
-  foot: "Nautical apps for Android"
+  foot: "Nautical apps for Android",
+  bf_kind: "Marine barograph",
+  bf_p: "Records pressure day and night and draws it on a classic drum. 3-hour tendency, storm alarms, where the low lies, and an external sensor you can build yourself.",
+  bf_tags: "6 languages · Offline",
+  bf_status: "Coming soon to Google Play"
 },
 de: {
   play_small: "Jetzt bei",
@@ -72,10 +80,10 @@ de: {
   nav_apps: "Apps", nav_principios: "Unsere Arbeitsweise", nav_contacto: "Kontakt",
   hero_eyebrow: "Nautische Apps für Android",
   hero_h1: "Werkzeuge für gute Seemannschaft.",
-  hero_p: "Wir entwickeln Apps für alle, die zur See fahren: astronomische Navigation, die Kollisionsverhütungsregeln und der Notruf über Funk. Klar, genau und für den Einsatz an Bord gemacht.",
+  hero_p: "Wir entwickeln Apps für alle, die zur See fahren: astronomische Navigation, die Kollisionsverhütungsregeln, der Notruf über Funk und der Barograph. Klar, genau und für den Einsatz an Bord gemacht.",
   hero_cta: "Zu den Apps",
   hero_alt: "Cockpit einer Segelyacht in der Dämmerung mit Sextant, Seekarte, UKW-Funkgerät und Rettungsring; in der Ferne ein Schiff mit Positionslichtern und eine Kardinaltonne",
-  apps_eyebrow: "Unsere Apps", apps_h2: "Drei Apps, ein Handwerk.",
+  apps_eyebrow: "Unsere Apps", apps_h2: "Vier Apps, ein Handwerk.",
   web: "Zur Website", play: "Google Play",
   ax_kind: "Astronomische Navigation",
   ax_p: "Wertet Ihre Sextantenmessungen zu einem Standort aus: Sonne, Mond, Planeten und 58 Sterne, mit gestopptem oder fahrendem Schiff. Eigenes nautisches Jahrbuch, offline.",
@@ -97,7 +105,11 @@ de: {
   ct_eyebrow: "Kontakt", ct_h2: "Eine Frage, ein Vorschlag oder ein Fehler?",
   ct_p: "Schreiben Sie uns: Wir lesen jede Nachricht, und jeder Vorschlag hilft uns, die Apps zu verbessern.",
   copy: "Kopieren", copied: "Kopiert",
-  foot: "Nautische Apps für Android"
+  foot: "Nautische Apps für Android",
+  bf_kind: "Schiffsbarograph",
+  bf_p: "Zeichnet den Luftdruck Tag und Nacht auf und schreibt ihn auf eine klassische Trommel. 3-Stunden-Tendenz, Sturmwarnung, wo das Tief liegt, und ein externer Sensor zum Selbstbauen.",
+  bf_tags: "6 Sprachen · Offline",
+  bf_status: "Bald bei Google Play"
 },
 fr: {
   play_small: "Disponible sur",
@@ -105,10 +117,10 @@ fr: {
   nav_apps: "Applications", nav_principios: "Notre façon de travailler", nav_contacto: "Contact",
   hero_eyebrow: "Applications nautiques pour Android",
   hero_h1: "Des outils pour mieux naviguer.",
-  hero_p: "Nous concevons des applications pour ceux qui prennent la mer : navigation astronomique, règlement pour prévenir les abordages et appel de détresse par radio. Claires, rigoureuses et faites pour être utilisées à bord.",
+  hero_p: "Nous concevons des applications pour ceux qui prennent la mer : navigation astronomique, règlement pour prévenir les abordages, appel de détresse par radio et barographe. Claires, rigoureuses et faites pour être utilisées à bord.",
   hero_cta: "Voir les applications",
   hero_alt: "Cockpit d'un voilier au crépuscule avec un sextant, une carte marine, une radio VHF et une bouée couronne ; au loin, un navire avec ses feux de navigation et une bouée cardinale",
-  apps_eyebrow: "Nos applications", apps_h2: "Trois applications, un même métier.",
+  apps_eyebrow: "Nos applications", apps_h2: "Quatre applications, un même métier.",
   web: "Voir le site", play: "Google Play",
   ax_kind: "Navigation astronomique",
   ax_p: "Réduit vos observations au sextant en une position : Soleil, Lune, planètes et 58 étoiles, navire stoppé ou en route. Son propre almanach nautique, hors ligne.",
@@ -130,7 +142,11 @@ fr: {
   ct_eyebrow: "Contact", ct_h2: "Une question, une suggestion ou une erreur ?",
   ct_p: "Écrivez-nous : nous lisons tous les messages, et chaque suggestion nous aide à améliorer les applications.",
   copy: "Copier", copied: "Copié",
-  foot: "Applications nautiques pour Android"
+  foot: "Applications nautiques pour Android",
+  bf_kind: "Barographe marin",
+  bf_p: "Enregistre la pression jour et nuit et la trace sur un tambour classique. Tendance sur 3 heures, alarmes de tempête, position de la dépression et un capteur externe à fabriquer soi-même.",
+  bf_tags: "6 langues · Hors ligne",
+  bf_status: "Bientôt sur Google Play"
 },
 it: {
   play_small: "Disponibile su",
@@ -138,10 +154,10 @@ it: {
   nav_apps: "App", nav_principios: "Come lavoriamo", nav_contacto: "Contatti",
   hero_eyebrow: "App nautiche per Android",
   hero_h1: "Strumenti per navigare meglio.",
-  hero_p: "Progettiamo app per chi va per mare: navigazione astronomica, il regolamento per prevenire gli abbordi e la chiamata di soccorso via radio. Chiare, rigorose e pensate per l'uso a bordo.",
+  hero_p: "Progettiamo app per chi va per mare: navigazione astronomica, il regolamento per prevenire gli abbordi, la chiamata di soccorso via radio e il barografo. Chiare, rigorose e pensate per l'uso a bordo.",
   hero_cta: "Vedi le app",
   hero_alt: "Pozzetto di una barca a vela al tramonto con un sestante, una carta nautica, una radio VHF e un salvagente anulare; in lontananza, una nave con i fanali di navigazione e una boa cardinale",
-  apps_eyebrow: "Le nostre app", apps_h2: "Tre app, un unico mestiere.",
+  apps_eyebrow: "Le nostre app", apps_h2: "Quattro app, un unico mestiere.",
   web: "Vai al sito", play: "Google Play",
   ax_kind: "Navigazione astronomica",
   ax_p: "Riduce le tue osservazioni al sestante a una posizione: Sole, Luna, pianeti e 58 stelle, con la nave ferma o in moto. Un proprio almanacco nautico, offline.",
@@ -163,7 +179,11 @@ it: {
   ct_eyebrow: "Contatti", ct_h2: "Una domanda, un suggerimento o un errore?",
   ct_p: "Scrivici: leggiamo tutti i messaggi e ogni suggerimento ci aiuta a migliorare le app.",
   copy: "Copia", copied: "Copiato",
-  foot: "App nautiche per Android"
+  foot: "App nautiche per Android",
+  bf_kind: "Barografo marino",
+  bf_p: "Registra la pressione giorno e notte e la traccia su un tamburo classico. Tendenza in 3 ore, allarmi di burrasca, dove si trova la bassa e un sensore esterno da costruire da sé.",
+  bf_tags: "6 lingue · Offline",
+  bf_status: "Presto su Google Play"
 },
 pt: {
   play_small: "Disponível no",
@@ -171,10 +191,10 @@ pt: {
   nav_apps: "Apps", nav_principios: "Como trabalhamos", nav_contacto: "Contacto",
   hero_eyebrow: "Apps náuticas para Android",
   hero_h1: "Ferramentas para navegar melhor.",
-  hero_p: "Criamos apps para quem vai para o mar: navegação astronómica, o regulamento para evitar abalroamentos e a chamada de socorro via rádio. Claras, rigorosas e pensadas para usar a bordo.",
+  hero_p: "Criamos apps para quem vai para o mar: navegação astronómica, o regulamento para evitar abalroamentos, a chamada de socorro via rádio e o barógrafo. Claras, rigorosas e pensadas para usar a bordo.",
   hero_cta: "Ver as apps",
   hero_alt: "Cockpit de um veleiro ao entardecer com um sextante, uma carta náutica, um rádio VHF e uma boia salva-vidas; ao fundo, um navio com as luzes de navegação e uma boia cardinal",
-  apps_eyebrow: "As nossas apps", apps_h2: "Três apps, o mesmo ofício.",
+  apps_eyebrow: "As nossas apps", apps_h2: "Quatro apps, o mesmo ofício.",
   web: "Ver o site", play: "Google Play",
   ax_kind: "Navegação astronómica",
   ax_p: "Reduz as suas observações com sextante a uma posição: Sol, Lua, planetas e 58 estrelas, com o navio parado ou em movimento. Almanaque náutico próprio, sem ligação.",
@@ -196,6 +216,10 @@ pt: {
   ct_eyebrow: "Contacto", ct_h2: "Uma dúvida, uma sugestão ou um erro?",
   ct_p: "Escreva-nos: lemos todas as mensagens, e cada sugestão ajuda-nos a melhorar as apps.",
   copy: "Copiar", copied: "Copiado",
-  foot: "Apps náuticas para Android"
+  foot: "Apps náuticas para Android",
+  bf_kind: "Barógrafo marítimo",
+  bf_p: "Regista a pressão dia e noite e desenha-a num tambor clássico. Tendência em 3 horas, alarmes de temporal, onde está a depressão e um sensor externo que pode construir.",
+  bf_tags: "6 idiomas · Sem ligação",
+  bf_status: "Brevemente no Google Play"
 }
 };
