@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="RDRP Studio: apps náuticas para Android. ASTROFIX (navegación astronómica), RIPAPP (reglamento de abordajes), MAYDAPP (llamadas de socorro por VHF) y BAROFIX (barógrafo marino).">
+<meta name="description" content="RDRP Studio: apps náuticas para Android. RIPAPP (reglamento de abordajes), MAYDAPP (llamadas de socorro por VHF), ANCHORFIX (alarma de fondeo), BAROFIX (barógrafo marino), WRISTFIX (instrumentos del barco en el reloj) y ASTROFIX (navegación astronómica).">
 <meta property="og:title" content="RDRP Studio · Apps náuticas para Android">
-<meta property="og:description" content="ASTROFIX, RIPAPP, MAYDAPP y BAROFIX: herramientas para navegar mejor.">
+<meta property="og:description" content="RIPAPP, MAYDAPP, ANCHORFIX, BAROFIX, WRISTFIX y ASTROFIX: herramientas para navegar mejor.">
 <meta property="og:image" content="https://rdrp-studio.github.io/img/og.jpg">
 <meta property="og:url" content="https://rdrp-studio.github.io/">
 <link rel="canonical" href="https://rdrp-studio.github.io/">
@@ -30,6 +30,8 @@
     --rp:#00D4FF;
     --md:#E2443B;
     --bf:#C8874A;
+    --af:#3FBF8F;
+    --wf:#FF7A1A;
     --f-display:'Barlow Condensed','Arial Narrow',Arial,sans-serif;
     --f-body:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif;
     --f-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
@@ -84,9 +86,11 @@
   /* APPS */
   .apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
   .app{--c:var(--brass);background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
-  .app.ax{--c:var(--ax)} .app.rp{--c:var(--rp)} .app.md{--c:var(--md)} .app.bf{--c:var(--bf)}
-  .shot{position:relative;background:radial-gradient(ellipse 80% 70% at 50% 100%,color-mix(in srgb,var(--c) 26%,transparent),transparent 70%),var(--deep);padding:30px 0 0;height:300px;overflow:hidden;display:flex;justify-content:center}
-  .shot img{width:58%;height:auto;align-self:flex-start;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
+  .app.ax{--c:var(--ax)} .app.rp{--c:var(--rp)} .app.md{--c:var(--md)} .app.bf{--c:var(--bf)} .app.af{--c:var(--af)} .app.wf{--c:var(--wf)}
+  .shot{position:relative;background:radial-gradient(ellipse 80% 70% at 50% 100%,color-mix(in srgb,var(--c) 26%,transparent),transparent 70%),var(--deep);padding:28px 0;height:540px;overflow:hidden;display:flex;justify-content:center;align-items:center}
+  /* Captura completa: el móvil entero a la altura de la tarjeta */
+  .shot img{height:100%;width:auto;max-width:90%;object-fit:contain;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
+  .shot.watch img{height:auto;width:min(72%,340px);border-radius:50%}
   .body{padding:24px 24px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
   .id{display:flex;align-items:center;gap:14px}
   .id img{width:56px;height:56px;border-radius:14px;flex:none}
@@ -131,6 +135,7 @@
 
   @media (max-width:1000px){
     .apps{grid-template-columns:1fr;max-width:560px;margin:0 auto}
+    .shot{height:500px}
     .prins{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
   @media (max-width:760px){
@@ -143,6 +148,7 @@
     .contact{padding:30px 22px}
   }
   @media (max-width:480px){
+    .shot{height:440px}
     .prins{grid-template-columns:1fr}
     .brand img{height:46px}
     .lang-btn .lname{display:none}
@@ -172,7 +178,7 @@
       <div class="hero-text">
         <div class="eyebrow" data-i18n="hero_eyebrow">Apps náuticas para Android</div>
         <h1 data-i18n="hero_h1">Herramientas para navegar mejor.</h1>
-        <p data-i18n="hero_p">Diseñamos apps para quien sale al mar: navegación astronómica, el reglamento de abordajes, la llamada de socorro por radio y el barógrafo. Claras, rigurosas y pensadas para usarse a bordo.</p>
+        <p data-i18n="hero_p">Diseñamos apps para quien sale al mar: el reglamento de abordajes, la llamada de socorro por radio, el fondeo, el barógrafo, los instrumentos del barco en el reloj y la navegación astronómica. Claras, rigurosas y pensadas para usarse a bordo.</p>
         <a class="btn" href="#apps"><span data-i18n="hero_cta">Ver las apps</span> ↓</a>
       </div>
     </div>
@@ -182,20 +188,9 @@
     <div class="wrap">
       <div class="head">
         <div class="eyebrow" data-i18n="apps_eyebrow">Nuestras apps</div>
-        <h2 data-i18n="apps_h2">Cuatro apps, un mismo oficio.</h2>
+        <h2 data-i18n="apps_h2">Seis apps, un mismo oficio.</h2>
       </div>
       <div class="apps">
-
-        <article class="app ax">
-          <div class="shot"><img data-img="astrofix" src="img/astrofix/es.webp" alt="ASTROFIX" width="480" height="955" loading="lazy"></div>
-          <div class="body">
-            <div class="id"><img src="img/astrofix.png" alt="" width="56" height="56"><div><div class="kind" data-i18n="ax_kind">Navegación astronómica</div><h3>ASTROFIX</h3></div></div>
-            <p data-i18n="ax_p">Reduce tus observaciones con sextante a una posición: Sol, Luna, planetas y 58 estrellas, con el barco parado o en movimiento. Almanaque náutico propio, sin conexión.</p>
-            <div class="tags" data-i18n="ax_tags">6 idiomas · Sin conexión</div>
-            <div class="status" data-i18n="ax_status">Disponible en Google Play</div>
-            <div class="acts"><a class="w" href="https://astrofixapp.github.io/astrofix-web/" target="_blank" rel="noopener"><span data-i18n="web">Ver la web</span> →</a><a class="gp" href="https://play.google.com/store/apps/details?id=com.rdrp.astrofix" target="_blank" rel="noopener"><svg viewBox="0 0 28 30" aria-hidden="true"><path d="M1.2 1.1 15.4 15 1.2 28.9c-.4-.3-.7-.9-.7-1.6V2.7c0-.7.3-1.3.7-1.6z" fill="#00D7FE"/><path d="M20.1 19.7 15.4 15l4.7-4.7 5.6 3.2c1.6.9 1.6 2.4 0 3.3z" fill="#FFCE00"/><path d="M20.1 19.7 15.4 15 1.2 28.9c.5.5 1.4.6 2.3.1z" fill="#FF3A44"/><path d="M20.1 10.3 3.5 1C2.6.5 1.7.6 1.2 1.1L15.4 15z" fill="#00F076"/></svg><span><small data-i18n="play_small">Disponible en</small><b>Google Play</b></span></a></div>
-          </div>
-        </article>
 
         <article class="app rp">
           <div class="shot"><img data-img="ripapp" src="img/ripapp/es.webp" alt="RIPAPP" width="480" height="1006" loading="lazy"></div>
@@ -219,6 +214,17 @@
           </div>
         </article>
 
+        <article class="app af">
+          <div class="shot"><img data-img="anchorfix" src="img/anchorfix/es.webp" alt="ANCHORFIX" width="420" height="814" loading="lazy"></div>
+          <div class="body">
+            <div class="id"><img src="img/anchorfix.png" alt="" width="56" height="56"><div><div class="kind" data-i18n="af_kind">Alarma de fondeo</div><h3>ANCHORFIX</h3></div></div>
+            <p data-i18n="af_p">Muestra el fondo antes de fondear (posidonia, coral, arena y profundidades), los campos de boyas con su reserva y el viento previsto, y te avisa si el barco garrea. Mapas sin conexión de todo el mundo.</p>
+            <div class="tags" data-i18n="af_tags">6 idiomas · Mapas sin conexión</div>
+            <div class="status soon" data-i18n="af_status">Próximamente en Google Play</div>
+            <div class="acts"><a class="w" href="https://rdrp-studio.github.io/anchorfix-web/" target="_blank" rel="noopener"><span data-i18n="web">Ver la web</span> →</a><a class="gp" href="https://play.google.com/store/apps/details?id=com.rdrp.fondeofix" target="_blank" rel="noopener"><svg viewBox="0 0 28 30" aria-hidden="true"><path d="M1.2 1.1 15.4 15 1.2 28.9c-.4-.3-.7-.9-.7-1.6V2.7c0-.7.3-1.3.7-1.6z" fill="#00D7FE"/><path d="M20.1 19.7 15.4 15l4.7-4.7 5.6 3.2c1.6.9 1.6 2.4 0 3.3z" fill="#FFCE00"/><path d="M20.1 19.7 15.4 15 1.2 28.9c.5.5 1.4.6 2.3.1z" fill="#FF3A44"/><path d="M20.1 10.3 3.5 1C2.6.5 1.7.6 1.2 1.1L15.4 15z" fill="#00F076"/></svg><span><small data-i18n="play_small">Disponible en</small><b>Google Play</b></span></a></div>
+          </div>
+        </article>
+
         <article class="app bf">
           <div class="shot"><img data-img="barofix" src="img/barofix/es.webp" alt="BAROFIX" width="480" height="1006" loading="lazy"></div>
           <div class="body">
@@ -227,6 +233,28 @@
             <div class="tags" data-i18n="bf_tags">6 idiomas · Sin conexión</div>
             <div class="status soon" data-i18n="bf_status">Próximamente en Google Play</div>
             <div class="acts"><a class="w" href="https://rdrp-studio.github.io/barofix-web/" target="_blank" rel="noopener"><span data-i18n="web">Ver la web</span> →</a><a class="gp" href="https://play.google.com/store/apps/details?id=com.rdrp.barofix" target="_blank" rel="noopener"><svg viewBox="0 0 28 30" aria-hidden="true"><path d="M1.2 1.1 15.4 15 1.2 28.9c-.4-.3-.7-.9-.7-1.6V2.7c0-.7.3-1.3.7-1.6z" fill="#00D7FE"/><path d="M20.1 19.7 15.4 15l4.7-4.7 5.6 3.2c1.6.9 1.6 2.4 0 3.3z" fill="#FFCE00"/><path d="M20.1 19.7 15.4 15 1.2 28.9c.5.5 1.4.6 2.3.1z" fill="#FF3A44"/><path d="M20.1 10.3 3.5 1C2.6.5 1.7.6 1.2 1.1L15.4 15z" fill="#00F076"/></svg><span><small data-i18n="play_small">Disponible en</small><b>Google Play</b></span></a></div>
+          </div>
+        </article>
+
+        <article class="app wf">
+          <div class="shot watch"><img src="img/wristfix.webp" alt="WRISTFIX" width="454" height="454" loading="lazy"></div>
+          <div class="body">
+            <div class="id"><img src="img/wristfix.png" alt="" width="56" height="56"><div><div class="kind" data-i18n="wf_kind">Instrumentos en el reloj</div><h3>WRISTFIX</h3></div></div>
+            <p data-i18n="wf_p">Los instrumentos del barco en tu reloj Wear OS: profundidad, viento, plotter con AIS, alarma de fondeo, piloto automático, motor, depósitos y baterías. Con NMEA 2000, NMEA 0183 y SignalK por wifi.</p>
+            <div class="tags" data-i18n="wf_tags">En inglés · Wear OS</div>
+            <div class="status soon" data-i18n="wf_status">Próximamente en Google Play</div>
+            <div class="acts"><a class="w" href="https://rdrp-studio.github.io/wristfix-web/" target="_blank" rel="noopener"><span data-i18n="web">Ver la web</span> →</a><a class="gp" href="https://play.google.com/store/apps/details?id=com.rdrp.wristfix" target="_blank" rel="noopener"><svg viewBox="0 0 28 30" aria-hidden="true"><path d="M1.2 1.1 15.4 15 1.2 28.9c-.4-.3-.7-.9-.7-1.6V2.7c0-.7.3-1.3.7-1.6z" fill="#00D7FE"/><path d="M20.1 19.7 15.4 15l4.7-4.7 5.6 3.2c1.6.9 1.6 2.4 0 3.3z" fill="#FFCE00"/><path d="M20.1 19.7 15.4 15 1.2 28.9c.5.5 1.4.6 2.3.1z" fill="#FF3A44"/><path d="M20.1 10.3 3.5 1C2.6.5 1.7.6 1.2 1.1L15.4 15z" fill="#00F076"/></svg><span><small data-i18n="play_small">Disponible en</small><b>Google Play</b></span></a></div>
+          </div>
+        </article>
+
+        <article class="app ax">
+          <div class="shot"><img data-img="astrofix" src="img/astrofix/es.webp" alt="ASTROFIX" width="480" height="955" loading="lazy"></div>
+          <div class="body">
+            <div class="id"><img src="img/astrofix.png" alt="" width="56" height="56"><div><div class="kind" data-i18n="ax_kind">Navegación astronómica</div><h3>ASTROFIX</h3></div></div>
+            <p data-i18n="ax_p">Reduce tus observaciones con sextante a una posición: Sol, Luna, planetas y 58 estrellas, con el barco parado o en movimiento. Almanaque náutico propio, sin conexión.</p>
+            <div class="tags" data-i18n="ax_tags">6 idiomas · Sin conexión</div>
+            <div class="status" data-i18n="ax_status">Disponible en Google Play</div>
+            <div class="acts"><a class="w" href="https://astrofixapp.github.io/astrofix-web/" target="_blank" rel="noopener"><span data-i18n="web">Ver la web</span> →</a><a class="gp" href="https://play.google.com/store/apps/details?id=com.rdrp.astrofix" target="_blank" rel="noopener"><svg viewBox="0 0 28 30" aria-hidden="true"><path d="M1.2 1.1 15.4 15 1.2 28.9c-.4-.3-.7-.9-.7-1.6V2.7c0-.7.3-1.3.7-1.6z" fill="#00D7FE"/><path d="M20.1 19.7 15.4 15l4.7-4.7 5.6 3.2c1.6.9 1.6 2.4 0 3.3z" fill="#FFCE00"/><path d="M20.1 19.7 15.4 15 1.2 28.9c.5.5 1.4.6 2.3.1z" fill="#FF3A44"/><path d="M20.1 10.3 3.5 1C2.6.5 1.7.6 1.2 1.1L15.4 15z" fill="#00F076"/></svg><span><small data-i18n="play_small">Disponible en</small><b>Google Play</b></span></a></div>
           </div>
         </article>
 
@@ -242,7 +270,7 @@
       </div>
       <div class="prins">
         <div class="prin"><span class="n">01</span><h3 data-i18n="p1">Funcionan sin cobertura</h3><p data-i18n="p1d">Lo esencial de cada app va dentro del teléfono, porque en el mar no siempre hay datos.</p></div>
-        <div class="prin"><span class="n">02</span><h3 data-i18n="p2">Pago único</h3><p data-i18n="p2d">Sin suscripciones, sin anuncios y sin compras dentro de la app.</p></div>
+        <div class="prin"><span class="n">02</span><h3 data-i18n="p2">Sin anuncios</h3><p data-i18n="p2d">Ninguna app tiene publicidad. La mayoría se paga una sola vez; ANCHORFIX, que actualiza sus mapas continuamente, tiene suscripción con prueba gratis o compra de por vida.</p></div>
         <div class="prin"><span class="n">03</span><h3 data-i18n="p3">Tus datos, en tu teléfono</h3><p data-i18n="p3d">Sin registro ni seguimiento. Lo que guardas en la app no sale del móvil.</p></div>
         <div class="prin"><span class="n">04</span><h3 data-i18n="p4">Rigor náutico</h3><p data-i18n="p4d">Contenidos basados en los reglamentos y publicaciones oficiales, revisados con ojo de navegante.</p></div>
       </div>
