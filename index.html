@@ -5,8 +5,8 @@
 <meta name="google-site-verification" content="0DFuiNlXmhwC28JaEsRhk_AZ52NNmIqEKQnPTMlqnPU" />
 <meta name="google-site-verification" content="AweU13SP6ldcAohx6J3DJT5gRaTlUsXrcERXJH8nB0U" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="RDRP Studio: apps náuticas para Android. RIPAPP (reglamento de abordajes), MAYDAPP (llamadas de socorro por VHF), ANCHORFIX (alarma de fondeo), BAROFIX (barógrafo marino), WRISTFIX (instrumentos del barco en el reloj) y ASTROFIX (navegación astronómica).">
-<meta property="og:title" content="RDRP Studio · Apps náuticas para Android">
+<meta name="description" content="RDRP Studio: apps náuticas para Android e iOS. RIPAPP (reglamento de abordajes), MAYDAPP (llamadas de socorro por VHF), ANCHORFIX (alarma de fondeo), BAROFIX (barógrafo marino), WRISTFIX (instrumentos del barco en el reloj) y ASTROFIX (navegación astronómica).">
+<meta property="og:title" content="RDRP Studio · Apps náuticas para Android e iOS">
 <meta property="og:description" content="RIPAPP, MAYDAPP, ANCHORFIX, BAROFIX, WRISTFIX y ASTROFIX: herramientas para navegar mejor.">
 <meta property="og:image" content="https://www.rdrp-studio.com/img/og.jpg">
 <meta property="og:url" content="https://www.rdrp-studio.com/">
@@ -115,6 +115,9 @@
   .acts .gp span{display:flex;flex-direction:column;line-height:1.1}
   .acts .gp small{font-size:10px;letter-spacing:.04em;text-transform:uppercase;opacity:.85;font-weight:500}
   .acts .gp b{font-size:17px;font-weight:600}
+  .acts .gp.as{cursor:default}
+  .acts .gp.as:hover{border-color:rgba(255,255,255,.3)}
+  .acts .gp img{width:24px;height:24px;flex:none;border-radius:5px}
 
   /* PRINCIPIOS */
   .prins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
@@ -197,7 +200,7 @@
     <img class="hero-img" src="img/portada.webp" alt="Cubierta de un velero al anochecer con un sextante, una carta náutica, una radio VHF y un aro salvavidas; al fondo, un buque con sus luces de navegación y una boya cardinal" data-i18n-alt="hero_alt" width="1920" height="1081">
     <div class="wrap">
       <div class="hero-text">
-        <div class="eyebrow" data-i18n="hero_eyebrow">Apps náuticas para Android</div>
+        <div class="eyebrow" data-i18n="hero_eyebrow">Apps náuticas para Android e iOS</div>
         <h1 data-i18n="hero_h1">Herramientas para navegar mejor.</h1>
         <p data-i18n="hero_p">Diseñamos apps para quien sale al mar: el reglamento de abordajes, la llamada de socorro por radio, el fondeo, el barógrafo, los instrumentos del barco en el reloj y la navegación astronómica. Claras, rigurosas y pensadas para usarse a bordo.</p>
         <a class="btn" href="#apps"><span data-i18n="hero_cta">Ver las apps</span> ↓</a>
@@ -221,7 +224,7 @@
             <div class="tags" data-i18n="rp_tags">Sin conexión</div>
             <div class="lng" data-i18n="lang6">Idiomas: español, inglés, alemán, francés, italiano y portugués</div>
             <div class="status" data-i18n="rp_status">Disponible en Google Play</div>
-            <div class="acts"><a class="w" href="https://www.rdrp-studio.com/ripapp-web/" target="_blank" rel="noopener"><span data-i18n="web">Ver la web</span> →</a><a class="gp" href="https://play.google.com/store/apps/details?id=com.rdrp.ripa" target="_blank" rel="noopener"><svg viewBox="0 0 28 30" aria-hidden="true"><path d="M1.2 1.1 15.4 15 1.2 28.9c-.4-.3-.7-.9-.7-1.6V2.7c0-.7.3-1.3.7-1.6z" fill="#00D7FE"/><path d="M20.1 19.7 15.4 15l4.7-4.7 5.6 3.2c1.6.9 1.6 2.4 0 3.3z" fill="#FFCE00"/><path d="M20.1 19.7 15.4 15 1.2 28.9c.5.5 1.4.6 2.3.1z" fill="#FF3A44"/><path d="M20.1 10.3 3.5 1C2.6.5 1.7.6 1.2 1.1L15.4 15z" fill="#00F076"/></svg><span><small data-i18n="play_small">Disponible en</small><b>Google Play</b></span></a></div>
+            <div class="acts"><a class="w" href="https://www.rdrp-studio.com/ripapp-web/" target="_blank" rel="noopener"><span data-i18n="web">Ver la web</span> →</a><a class="gp" href="https://play.google.com/store/apps/details?id=com.rdrp.ripa" target="_blank" rel="noopener"><svg viewBox="0 0 28 30" aria-hidden="true"><path d="M1.2 1.1 15.4 15 1.2 28.9c-.4-.3-.7-.9-.7-1.6V2.7c0-.7.3-1.3.7-1.6z" fill="#00D7FE"/><path d="M20.1 19.7 15.4 15l4.7-4.7 5.6 3.2c1.6.9 1.6 2.4 0 3.3z" fill="#FFCE00"/><path d="M20.1 19.7 15.4 15 1.2 28.9c.5.5 1.4.6 2.3.1z" fill="#FF3A44"/><path d="M20.1 10.3 3.5 1C2.6.5 1.7.6 1.2 1.1L15.4 15z" fill="#00F076"/></svg><span><small data-i18n="play_small">Disponible en</small><b>Google Play</b></span></a><span class="gp as" title="App Store"><img src="img/appstore.png" alt="" width="24" height="24"><span><small data-i18n="as_small">Próximamente en</small><b>App Store</b></span></span></div>
           </div>
         </article>
 
@@ -233,7 +236,7 @@
             <div class="tags" data-i18n="md_tags">Costa española</div>
             <div class="lng" data-i18n="lang_es">Idioma: solo español</div>
             <div class="status" data-i18n="md_status">Disponible en Google Play (España)</div>
-            <div class="acts"><a class="w" href="https://www.rdrp-studio.com/maydapp-web/" target="_blank" rel="noopener"><span data-i18n="web">Ver la web</span> →</a><a class="gp" href="https://play.google.com/store/apps/details?id=com.rdrp.maydapp" target="_blank" rel="noopener"><svg viewBox="0 0 28 30" aria-hidden="true"><path d="M1.2 1.1 15.4 15 1.2 28.9c-.4-.3-.7-.9-.7-1.6V2.7c0-.7.3-1.3.7-1.6z" fill="#00D7FE"/><path d="M20.1 19.7 15.4 15l4.7-4.7 5.6 3.2c1.6.9 1.6 2.4 0 3.3z" fill="#FFCE00"/><path d="M20.1 19.7 15.4 15 1.2 28.9c.5.5 1.4.6 2.3.1z" fill="#FF3A44"/><path d="M20.1 10.3 3.5 1C2.6.5 1.7.6 1.2 1.1L15.4 15z" fill="#00F076"/></svg><span><small data-i18n="play_small">Disponible en</small><b>Google Play</b></span></a></div>
+            <div class="acts"><a class="w" href="https://www.rdrp-studio.com/maydapp-web/" target="_blank" rel="noopener"><span data-i18n="web">Ver la web</span> →</a><a class="gp" href="https://play.google.com/store/apps/details?id=com.rdrp.maydapp" target="_blank" rel="noopener"><svg viewBox="0 0 28 30" aria-hidden="true"><path d="M1.2 1.1 15.4 15 1.2 28.9c-.4-.3-.7-.9-.7-1.6V2.7c0-.7.3-1.3.7-1.6z" fill="#00D7FE"/><path d="M20.1 19.7 15.4 15l4.7-4.7 5.6 3.2c1.6.9 1.6 2.4 0 3.3z" fill="#FFCE00"/><path d="M20.1 19.7 15.4 15 1.2 28.9c.5.5 1.4.6 2.3.1z" fill="#FF3A44"/><path d="M20.1 10.3 3.5 1C2.6.5 1.7.6 1.2 1.1L15.4 15z" fill="#00F076"/></svg><span><small data-i18n="play_small">Disponible en</small><b>Google Play</b></span></a><span class="gp as" title="App Store"><img src="img/appstore.png" alt="" width="24" height="24"><span><small data-i18n="as_small">Próximamente en</small><b>App Store</b></span></span></div>
           </div>
         </article>
 
@@ -245,7 +248,7 @@
             <div class="tags" data-i18n="af_tags">Mapas sin conexión</div>
             <div class="lng" data-i18n="lang6">Idiomas: español, inglés, alemán, francés, italiano y portugués</div>
             <div class="status soon" data-i18n="af_status">Próximamente en Google Play</div>
-            <div class="acts"><a class="w" href="https://www.rdrp-studio.com/anchorfix-web/" target="_blank" rel="noopener"><span data-i18n="web">Ver la web</span> →</a><a class="gp" href="https://play.google.com/store/apps/details?id=com.rdrp.fondeofix" target="_blank" rel="noopener"><svg viewBox="0 0 28 30" aria-hidden="true"><path d="M1.2 1.1 15.4 15 1.2 28.9c-.4-.3-.7-.9-.7-1.6V2.7c0-.7.3-1.3.7-1.6z" fill="#00D7FE"/><path d="M20.1 19.7 15.4 15l4.7-4.7 5.6 3.2c1.6.9 1.6 2.4 0 3.3z" fill="#FFCE00"/><path d="M20.1 19.7 15.4 15 1.2 28.9c.5.5 1.4.6 2.3.1z" fill="#FF3A44"/><path d="M20.1 10.3 3.5 1C2.6.5 1.7.6 1.2 1.1L15.4 15z" fill="#00F076"/></svg><span><small data-i18n="play_small">Disponible en</small><b>Google Play</b></span></a></div>
+            <div class="acts"><a class="w" href="https://www.rdrp-studio.com/anchorfix-web/" target="_blank" rel="noopener"><span data-i18n="web">Ver la web</span> →</a><a class="gp" href="https://play.google.com/store/apps/details?id=com.rdrp.fondeofix" target="_blank" rel="noopener"><svg viewBox="0 0 28 30" aria-hidden="true"><path d="M1.2 1.1 15.4 15 1.2 28.9c-.4-.3-.7-.9-.7-1.6V2.7c0-.7.3-1.3.7-1.6z" fill="#00D7FE"/><path d="M20.1 19.7 15.4 15l4.7-4.7 5.6 3.2c1.6.9 1.6 2.4 0 3.3z" fill="#FFCE00"/><path d="M20.1 19.7 15.4 15 1.2 28.9c.5.5 1.4.6 2.3.1z" fill="#FF3A44"/><path d="M20.1 10.3 3.5 1C2.6.5 1.7.6 1.2 1.1L15.4 15z" fill="#00F076"/></svg><span><small data-i18n="play_small">Disponible en</small><b>Google Play</b></span></a><span class="gp as" title="App Store"><img src="img/appstore.png" alt="" width="24" height="24"><span><small data-i18n="as_small">Próximamente en</small><b>App Store</b></span></span></div>
           </div>
         </article>
 
@@ -257,7 +260,7 @@
             <div class="tags" data-i18n="bf_tags">Sin conexión</div>
             <div class="lng" data-i18n="lang6">Idiomas: español, inglés, alemán, francés, italiano y portugués</div>
             <div class="status soon" data-i18n="bf_status">Próximamente en Google Play</div>
-            <div class="acts"><a class="w" href="https://www.rdrp-studio.com/barofix-web/" target="_blank" rel="noopener"><span data-i18n="web">Ver la web</span> →</a><a class="gp" href="https://play.google.com/store/apps/details?id=com.rdrp.barofix" target="_blank" rel="noopener"><svg viewBox="0 0 28 30" aria-hidden="true"><path d="M1.2 1.1 15.4 15 1.2 28.9c-.4-.3-.7-.9-.7-1.6V2.7c0-.7.3-1.3.7-1.6z" fill="#00D7FE"/><path d="M20.1 19.7 15.4 15l4.7-4.7 5.6 3.2c1.6.9 1.6 2.4 0 3.3z" fill="#FFCE00"/><path d="M20.1 19.7 15.4 15 1.2 28.9c.5.5 1.4.6 2.3.1z" fill="#FF3A44"/><path d="M20.1 10.3 3.5 1C2.6.5 1.7.6 1.2 1.1L15.4 15z" fill="#00F076"/></svg><span><small data-i18n="play_small">Disponible en</small><b>Google Play</b></span></a></div>
+            <div class="acts"><a class="w" href="https://www.rdrp-studio.com/barofix-web/" target="_blank" rel="noopener"><span data-i18n="web">Ver la web</span> →</a><a class="gp" href="https://play.google.com/store/apps/details?id=com.rdrp.barofix" target="_blank" rel="noopener"><svg viewBox="0 0 28 30" aria-hidden="true"><path d="M1.2 1.1 15.4 15 1.2 28.9c-.4-.3-.7-.9-.7-1.6V2.7c0-.7.3-1.3.7-1.6z" fill="#00D7FE"/><path d="M20.1 19.7 15.4 15l4.7-4.7 5.6 3.2c1.6.9 1.6 2.4 0 3.3z" fill="#FFCE00"/><path d="M20.1 19.7 15.4 15 1.2 28.9c.5.5 1.4.6 2.3.1z" fill="#FF3A44"/><path d="M20.1 10.3 3.5 1C2.6.5 1.7.6 1.2 1.1L15.4 15z" fill="#00F076"/></svg><span><small data-i18n="play_small">Disponible en</small><b>Google Play</b></span></a><span class="gp as" title="App Store"><img src="img/appstore.png" alt="" width="24" height="24"><span><small data-i18n="as_small">Próximamente en</small><b>App Store</b></span></span></div>
           </div>
         </article>
 
@@ -265,11 +268,11 @@
           <div class="shot watch"><img src="img/wristfix.webp" alt="WRISTFIX" width="454" height="454" loading="lazy"></div>
           <div class="body">
             <div class="id"><img src="img/wristfix.png" alt="" width="56" height="56"><div><div class="kind" data-i18n="wf_kind">Instrumentos en el reloj</div><h3>WRISTFIX</h3></div></div>
-            <p data-i18n="wf_p">Los instrumentos del barco en tu reloj Wear OS: profundidad, viento, plotter con AIS, alarma de fondeo, piloto automático, motor, depósitos y baterías. Con NMEA 2000, NMEA 0183 y SignalK por wifi.</p>
-            <div class="tags" data-i18n="wf_tags">Wear OS</div>
+            <p data-i18n="wf_p">Los instrumentos del barco en tu reloj Wear OS o Apple Watch: profundidad, viento, plotter con AIS, alarma de fondeo, piloto automático, motor, depósitos y baterías. Con NMEA 2000, NMEA 0183 y SignalK por wifi.</p>
+            <div class="tags" data-i18n="wf_tags">Wear OS · Apple Watch</div>
             <div class="lng" data-i18n="lang_en">Idioma: solo inglés</div>
             <div class="status soon" data-i18n="wf_status">Próximamente en Google Play</div>
-            <div class="acts"><a class="w" href="https://www.rdrp-studio.com/wristfix-web/" target="_blank" rel="noopener"><span data-i18n="web">Ver la web</span> →</a><a class="gp" href="https://play.google.com/store/apps/details?id=com.rdrp.wristfix" target="_blank" rel="noopener"><svg viewBox="0 0 28 30" aria-hidden="true"><path d="M1.2 1.1 15.4 15 1.2 28.9c-.4-.3-.7-.9-.7-1.6V2.7c0-.7.3-1.3.7-1.6z" fill="#00D7FE"/><path d="M20.1 19.7 15.4 15l4.7-4.7 5.6 3.2c1.6.9 1.6 2.4 0 3.3z" fill="#FFCE00"/><path d="M20.1 19.7 15.4 15 1.2 28.9c.5.5 1.4.6 2.3.1z" fill="#FF3A44"/><path d="M20.1 10.3 3.5 1C2.6.5 1.7.6 1.2 1.1L15.4 15z" fill="#00F076"/></svg><span><small data-i18n="play_small">Disponible en</small><b>Google Play</b></span></a></div>
+            <div class="acts"><a class="w" href="https://www.rdrp-studio.com/wristfix-web/" target="_blank" rel="noopener"><span data-i18n="web">Ver la web</span> →</a><a class="gp" href="https://play.google.com/store/apps/details?id=com.rdrp.wristfix" target="_blank" rel="noopener"><svg viewBox="0 0 28 30" aria-hidden="true"><path d="M1.2 1.1 15.4 15 1.2 28.9c-.4-.3-.7-.9-.7-1.6V2.7c0-.7.3-1.3.7-1.6z" fill="#00D7FE"/><path d="M20.1 19.7 15.4 15l4.7-4.7 5.6 3.2c1.6.9 1.6 2.4 0 3.3z" fill="#FFCE00"/><path d="M20.1 19.7 15.4 15 1.2 28.9c.5.5 1.4.6 2.3.1z" fill="#FF3A44"/><path d="M20.1 10.3 3.5 1C2.6.5 1.7.6 1.2 1.1L15.4 15z" fill="#00F076"/></svg><span><small data-i18n="play_small">Disponible en</small><b>Google Play</b></span></a><span class="gp as" title="App Store"><img src="img/appstore.png" alt="" width="24" height="24"><span><small data-i18n="as_small">Próximamente en</small><b>App Store</b></span></span></div>
           </div>
         </article>
 
@@ -281,7 +284,7 @@
             <div class="tags" data-i18n="ax_tags">Sin conexión</div>
             <div class="lng" data-i18n="lang6">Idiomas: español, inglés, alemán, francés, italiano y portugués</div>
             <div class="status" data-i18n="ax_status">Disponible en Google Play</div>
-            <div class="acts"><a class="w" href="https://www.rdrp-studio.com/astrofix-web/" target="_blank" rel="noopener"><span data-i18n="web">Ver la web</span> →</a><a class="gp" href="https://play.google.com/store/apps/details?id=com.rdrp.astrofix" target="_blank" rel="noopener"><svg viewBox="0 0 28 30" aria-hidden="true"><path d="M1.2 1.1 15.4 15 1.2 28.9c-.4-.3-.7-.9-.7-1.6V2.7c0-.7.3-1.3.7-1.6z" fill="#00D7FE"/><path d="M20.1 19.7 15.4 15l4.7-4.7 5.6 3.2c1.6.9 1.6 2.4 0 3.3z" fill="#FFCE00"/><path d="M20.1 19.7 15.4 15 1.2 28.9c.5.5 1.4.6 2.3.1z" fill="#FF3A44"/><path d="M20.1 10.3 3.5 1C2.6.5 1.7.6 1.2 1.1L15.4 15z" fill="#00F076"/></svg><span><small data-i18n="play_small">Disponible en</small><b>Google Play</b></span></a></div>
+            <div class="acts"><a class="w" href="https://www.rdrp-studio.com/astrofix-web/" target="_blank" rel="noopener"><span data-i18n="web">Ver la web</span> →</a><a class="gp" href="https://play.google.com/store/apps/details?id=com.rdrp.astrofix" target="_blank" rel="noopener"><svg viewBox="0 0 28 30" aria-hidden="true"><path d="M1.2 1.1 15.4 15 1.2 28.9c-.4-.3-.7-.9-.7-1.6V2.7c0-.7.3-1.3.7-1.6z" fill="#00D7FE"/><path d="M20.1 19.7 15.4 15l4.7-4.7 5.6 3.2c1.6.9 1.6 2.4 0 3.3z" fill="#FFCE00"/><path d="M20.1 19.7 15.4 15 1.2 28.9c.5.5 1.4.6 2.3.1z" fill="#FF3A44"/><path d="M20.1 10.3 3.5 1C2.6.5 1.7.6 1.2 1.1L15.4 15z" fill="#00F076"/></svg><span><small data-i18n="play_small">Disponible en</small><b>Google Play</b></span></a><span class="gp as" title="App Store"><img src="img/appstore.png" alt="" width="24" height="24"><span><small data-i18n="as_small">Próximamente en</small><b>App Store</b></span></span></div>
           </div>
         </article>
 
@@ -338,11 +341,11 @@
 <footer>
   <div class="wrap">
     <div class="l"><img src="img/logo-blanco.png" alt="RDRP Studio" width="194" height="88"><span>© 2026 RDRP Studio · <span data-i18n="owner">marca de</span> RDRP Consulting, S.L.U. · NIF B13897004</span></div>
-    <div class="l"><span data-i18n="foot">Apps náuticas para Android</span><span>·</span><a href="aviso-legal.html" data-i18n="legal">Aviso legal</a></div>
+    <div class="l"><span data-i18n="foot">Apps náuticas para Android e iOS</span><span>·</span><a href="aviso-legal.html" data-i18n="legal">Aviso legal</a></div>
   </div>
 </footer>
 
-<script src="i18n.js?v=20261128b"></script>
+<script src="i18n.js?v=20261129b"></script>
 <script>
 (function(){
   var T = window.STUDIO_I18N, LANGS = ["es","en","de","fr","it","pt"];
