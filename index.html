@@ -5,9 +5,9 @@
 <meta name="google-site-verification" content="0DFuiNlXmhwC28JaEsRhk_AZ52NNmIqEKQnPTMlqnPU" />
 <meta name="google-site-verification" content="AweU13SP6ldcAohx6J3DJT5gRaTlUsXrcERXJH8nB0U" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="RDRP Studio: apps náuticas para Android e iOS. RIPAPP (reglamento de abordajes), MAYDAPP (llamadas de socorro por VHF), ANCHORFIX (alarma de fondeo), BAROFIX (barógrafo marino), WRISTFIX (instrumentos del barco en el reloj) y ASTROFIX (navegación astronómica).">
+<meta name="description" content="RDRP Studio: apps náuticas para Android e iOS. RIPAPP (reglamento de abordajes), MAYDAPP (llamadas de socorro por VHF), ANCHORFIX (alarma de fondeo), BAROFIX (barógrafo marino), WRISTFIX (instrumentos del barco en el reloj) ASTROFIX (navegación astronómica) y LOGFIX (bitácora y mantenimiento).">
 <meta property="og:title" content="RDRP Studio · Apps náuticas para Android e iOS">
-<meta property="og:description" content="RIPAPP, MAYDAPP, ANCHORFIX, BAROFIX, WRISTFIX y ASTROFIX: herramientas para navegar mejor.">
+<meta property="og:description" content="RIPAPP, MAYDAPP, ANCHORFIX, BAROFIX, WRISTFIX, ASTROFIX y LOGFIX: herramientas para navegar mejor.">
 <meta property="og:image" content="https://www.rdrp-studio.com/img/og.jpg">
 <meta property="og:url" content="https://www.rdrp-studio.com/">
 <link rel="canonical" href="https://www.rdrp-studio.com/">
@@ -33,7 +33,7 @@
     --md:#E2443B;
     --bf:#C8874A;
     --af:#3FBF8F;
-    --wf:#FF7A1A;
+    --wf:#FF7A1A;--lf:#5B8DEF;
     --f-display:'Barlow Condensed','Arial Narrow',Arial,sans-serif;
     --f-body:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif;
     --f-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
@@ -89,6 +89,7 @@
   .apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
   .app{--c:var(--brass);background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
   .app.ax{--c:var(--ax)} .app.rp{--c:var(--rp)} .app.md{--c:var(--md)} .app.bf{--c:var(--bf)} .app.af{--c:var(--af)} .app.wf{--c:var(--wf)}
+.app.lf{--c:var(--lf)}
   .shot{position:relative;background:radial-gradient(ellipse 80% 70% at 50% 100%,color-mix(in srgb,var(--c) 26%,transparent),transparent 70%),var(--deep);padding:28px 0;height:540px;overflow:hidden;display:flex;justify-content:center;align-items:center}
   /* Captura completa: el móvil entero a la altura de la tarjeta */
   .shot img{height:100%;width:auto;max-width:90%;object-fit:contain;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
@@ -288,6 +289,18 @@
           </div>
         </article>
 
+        <article class="app lf">
+          <div class="shot"><img data-img="logfix" src="img/logfix/es.webp" alt="LOGFIX" width="420" height="814" loading="lazy"></div>
+          <div class="body">
+            <div class="id"><img src="img/logfix.png" alt="" width="56" height="56"><div><div class="kind" data-i18n="lf_kind">Bitácora y mantenimiento</div><h3>LOGFIX</h3></div></div>
+            <p data-i18n="lf_p">Avisa de cada mantenimiento por horas de motor o fecha y de cada caducidad, apunta lo que cuesta tu barco y los repuestos a bordo, y rellena la bitácora sola con el GPS y la electrónica del barco. PDF y GPX.</p>
+            <div class="tags" data-i18n="lf_tags">GPS · NMEA 2000 · SignalK</div>
+            <div class="lng" data-i18n="lang6">Idiomas: español, inglés, alemán, francés, italiano y portugués</div>
+            <div class="status soon" data-i18n="lf_status">Próximamente en Google Play</div>
+            <div class="acts"><a class="w" href="https://www.rdrp-studio.com/logfix-web/" target="_blank" rel="noopener"><span data-i18n="web">Ver la web</span> →</a><a class="gp-badge" href="https://play.google.com/store/apps/details?id=com.rdrp.logfix" target="_blank" rel="noopener"><img data-gp src="img/badges/google-play-es.svg" alt="Google Play" width="135" height="40"></a></div>
+          </div>
+        </article>
+
       </div>
     </div>
   </section>
@@ -324,7 +337,7 @@
           <label><span data-i18n="f_subject">Asunto</span>
             <select name="topic" id="topic" required>
               <option value="" data-i18n="f_choose">Elige un asunto</option>
-              <optgroup id="grp-app" label="Soporte de una app"><option value="ripapp">RIPAPP</option><option value="maydapp">MAYDAPP</option><option value="anchorfix">ANCHORFIX</option><option value="barofix">BAROFIX</option><option value="wristfix">WRISTFIX</option><option value="wavefix">WAVEFIX / RDRP Crono</option><option value="astrofix">ASTROFIX</option><option value="gastia">Gastia</option></optgroup>
+              <optgroup id="grp-app" label="Soporte de una app"><option value="ripapp">RIPAPP</option><option value="maydapp">MAYDAPP</option><option value="anchorfix">ANCHORFIX</option><option value="barofix">BAROFIX</option><option value="wristfix">WRISTFIX</option><option value="wavefix">WAVEFIX / RDRP Crono</option><option value="astrofix">ASTROFIX</option><option value="logfix">LOGFIX</option><option value="gastia">Gastia</option></optgroup>
               <optgroup id="grp-other" label="Otros"><option value="info" data-i18n="f_info">Información general</option><option value="press" data-i18n="f_press">Prensa o colaboraciones</option></optgroup>
             </select>
           </label>
