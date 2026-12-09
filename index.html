@@ -33,7 +33,7 @@
     --md:#E2443B;
     --bf:#C8874A;
     --af:#3FBF8F;
-    --wf:#FF7A1A;--lf:#5B8DEF;--gx:#3FB27F;
+    --wf:#FF7A1A;--lf:#5B8DEF;--gx:#3FB27F;--cf:#E8463C;
     --f-display:'Barlow Condensed','Arial Narrow',Arial,sans-serif;
     --f-body:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif;
     --f-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
@@ -90,6 +90,7 @@
   .app{--c:var(--brass);background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
   .app.ax{--c:var(--ax)} .app.rp{--c:var(--rp)} .app.md{--c:var(--md)} .app.bf{--c:var(--bf)} .app.af{--c:var(--af)} .app.wf{--c:var(--wf)}
 .app.lf{--c:var(--lf)} .app.gx{--c:var(--gx)}
+  .app.cf{--c:var(--cf)}
   .shot{position:relative;background:radial-gradient(ellipse 80% 70% at 50% 100%,color-mix(in srgb,var(--c) 26%,transparent),transparent 70%),var(--deep);padding:28px 0;height:540px;overflow:hidden;display:flex;justify-content:center;align-items:center}
   /* Captura completa: el móvil entero a la altura de la tarjeta */
   .shot img{height:100%;width:auto;max-width:90%;object-fit:contain;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
@@ -213,7 +214,7 @@
     <div class="wrap">
       <div class="head">
         <div class="eyebrow" data-i18n="apps_eyebrow">Nuestras apps</div>
-        <h2 data-i18n="apps_h2">Ocho apps, un mismo oficio.</h2>
+        <h2 data-i18n="apps_h2">Nueve apps, un mismo oficio.</h2>
       </div>
       <div class="apps">
 
@@ -313,6 +314,18 @@
           </div>
         </article>
 
+        <article class="app cf">
+          <div class="shot watch"><img data-img="compasfix" src="img/compasfix/es.webp" alt="COMPASFIX" width="454" height="454" loading="lazy"></div>
+          <div class="body">
+            <div class="id"><img src="img/compasfix.png" alt="" width="56" height="56"><div><div class="kind" data-i18n="cf_kind">Compás de demoras en el reloj</div><h3>COMPASFIX</h3></div></div>
+            <p data-i18n="cf_p">Convierte tu reloj Wear OS en un compás de demoras: apunta a un faro, una boya o un barco y lee su demora y el ángulo con la proa, a estribor en verde o a babor en rojo. Se iguala con el compás del barco. Gratis y sin anuncios.</p>
+            <div class="tags" data-i18n="cf_tags">Wear OS · Gratis</div>
+            <div class="lng" data-i18n="lang6">Idiomas: español, inglés, alemán, francés, italiano y portugués</div>
+            <div class="status soon" data-i18n="cf_status">Próximamente en Google Play</div>
+            <div class="acts"><a class="w" href="https://www.rdrp-studio.com/compasfix-web/" target="_blank" rel="noopener"><span data-i18n="web">Ver la web</span> →</a><a class="gp-badge" href="https://play.google.com/store/apps/details?id=com.rdrp.compasfix" target="_blank" rel="noopener"><img data-gp src="img/badges/google-play-es.svg" alt="Google Play" width="135" height="40"></a></div>
+          </div>
+        </article>
+
       </div>
     </div>
   </section>
@@ -349,7 +362,7 @@
           <label><span data-i18n="f_subject">Asunto</span>
             <select name="topic" id="topic" required>
               <option value="" data-i18n="f_choose">Elige un asunto</option>
-              <optgroup id="grp-app" label="Soporte de una app"><option value="ripapp">RIPAPP</option><option value="maydapp">MAYDAPP</option><option value="anchorfix">ANCHORFIX</option><option value="barofix">BAROFIX</option><option value="wristfix">WRISTFIX</option><option value="wavefix">WAVEFIX / RDRP Crono</option><option value="astrofix">ASTROFIX</option><option value="logfix">LOGFIX</option><option value="galleyfix">GALLEYFIX</option><option value="gastia">Gastia</option></optgroup>
+              <optgroup id="grp-app" label="Soporte de una app"><option value="ripapp">RIPAPP</option><option value="maydapp">MAYDAPP</option><option value="anchorfix">ANCHORFIX</option><option value="barofix">BAROFIX</option><option value="wristfix">WRISTFIX</option><option value="wavefix">WAVEFIX / RDRP Crono</option><option value="astrofix">ASTROFIX</option><option value="logfix">LOGFIX</option><option value="galleyfix">GALLEYFIX</option><option value="compasfix">COMPASFIX</option><option value="gastia">Gastia</option></optgroup>
               <optgroup id="grp-other" label="Otros"><option value="info" data-i18n="f_info">Información general</option><option value="press" data-i18n="f_press">Prensa o colaboraciones</option></optgroup>
             </select>
           </label>
@@ -370,7 +383,7 @@
   </div>
 </footer>
 
-<script src="i18n.js?v=20261129b"></script>
+<script src="i18n.js?v=20261209a"></script>
 <script>
 (function(){
   var T = window.STUDIO_I18N, LANGS = ["es","en","de","fr","it","pt"];
